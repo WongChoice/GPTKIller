@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "GPT Server-Driven Bridge",
+  "version": "2.0.0",
+  "description": "Polls your local job queue, runs prompts in ChatGPT or Gemini, and returns responses to localhost.",
+  "permissions": ["storage", "alarms", "tabs"],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "GPT Server-Driven Bridge",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
